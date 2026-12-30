@@ -1,0 +1,8 @@
+node_modules/
+responses.xlsx
+responses.xlsx.tmp
+.env
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db

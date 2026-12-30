@@ -2618,7 +2618,7 @@
     }
 
     async function loadAdminFromExcel() {
-      adminSourceText.textContent = 'Reading responses.xlsx…';
+      adminSourceText.textContent = 'Loading responses…';
       adminDownloadBtn.href = `${API_BASE}/api/submissions/excel`;
 
       try {
@@ -2626,16 +2626,29 @@
         if (!resp.ok) throw new Error('Server responded with ' + resp.status);
         const data = await resp.json();
 
-        isServerConnected = true;
         adminRows = Array.isArray(data.rows) ? data.rows : [];
-        adminSourceBadge.classList.remove('offline');
-        adminSourceText.textContent = 'Live: responses.xlsx';
-        adminBanner.classList.remove('show');
-        adminDownloadBtn.style.display = 'inline-flex';
 
-        if (data.updatedAt) {
-          const d = new Date(data.updatedAt);
-          adminUpdatedMeta.textContent = `Updated ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })} · responses.xlsx`;
+        if (data.mode === 'google-forms-only') {
+          isServerConnected = false;
+          adminSourceBadge.classList.add('offline');
+          adminSourceText.textContent = 'Google Forms Active';
+          adminDownloadBtn.style.display = 'none';
+          adminBannerText.innerHTML =
+            'Your form is already sending responses directly to <strong>Google Forms</strong>. To view and edit rows live here on Vercel, add <code>GOOGLE_SHEET_WEBHOOK_URL</code> in Vercel Environment Variables (see <strong>README.md</strong>) — or open an exported <strong>.xlsx</strong> file.';
+          adminBanner.classList.add('show');
+          adminUpdatedMeta.textContent = 'Cloud mode · Sheet webhook not configured yet';
+        } else {
+          isServerConnected = true;
+          adminSourceBadge.classList.remove('offline');
+          const sourceLabel = data.mode === 'google-sheets' ? 'Google Sheets' : 'responses.xlsx';
+          adminSourceText.textContent = `Live: ${sourceLabel}`;
+          adminBanner.classList.remove('show');
+          adminDownloadBtn.style.display = 'inline-flex';
+
+          if (data.updatedAt) {
+            const d = new Date(data.updatedAt);
+            adminUpdatedMeta.textContent = `Updated ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })} · ${sourceLabel}`;
+          }
         }
         renderAdminTable();
       } catch (_) {
@@ -2644,7 +2657,7 @@
         adminSourceText.textContent = 'Offline — Open File Mode';
         adminDownloadBtn.style.display = 'none';
         adminBannerText.innerHTML =
-          'Start <strong>start.bat</strong> (or <code>node server.js</code>) for live read/write access to <strong>responses.xlsx</strong>, or select the file manually to view it right now.';
+          'Start <strong>start.bat</strong> (or <code>node server.js</code>) for live local Excel access, or select a <strong>.xlsx</strong> file manually to view it right now.';
         adminBanner.classList.add('show');
         renderAdminTable();
       }

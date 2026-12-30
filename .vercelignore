@@ -1,0 +1,7 @@
+# Local-only files excluded from Vercel deployments
+start.bat
+server.js
+responses.xlsx
+responses.xlsx.tmp
+google-apps-script.js
+node_modules
