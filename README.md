@@ -63,7 +63,7 @@ Now pressing **`Ctrl+A`** on your live Vercel site shows live rows, status edits
 
 If you want to run locally on your PC using the on-disk [`responses.xlsx`](responses.xlsx) file:
 
-1. Double-click **`start.bat`** (or run `npm start` / `node server.js`).
+1. Double-click **`start.bat`** (or run `npm run local` / `node server.js`).
 2. Your browser automatically opens **`http://localhost:3000`** once the server is ready.
 3. Submissions save immediately and permanently to `responses.xlsx` and sync to your Google Form in the background.
 

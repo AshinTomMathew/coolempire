@@ -1,15 +1,15 @@
 {
   "name": "cool-empire",
   "version": "1.0.0",
-  "main": "server.js",
+  "private": true,
   "scripts": {
-    "start": "node server.js",
+    "local": "node server.js",
     "test": "node -c server.js && node -c api/health.js && node -c api/submissions/index.js && node -c api/submissions/[id].js && node -c api/submissions/excel.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Cool Empire AC Service Center website with Vercel serverless API",
   "dependencies": {
     "exceljs": "^4.4.0"
   }
